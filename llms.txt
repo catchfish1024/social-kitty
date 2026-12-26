@@ -1,0 +1,56 @@
+# SocialKitty
+
+> SocialKitty 是 SocialKitty 团队运营的社媒获客桌面客户端，官网 https://socialkitty.xvec.top。在热门图文、视频、直播间与评论中按规则发现意向客户，由 Agent 拆计划、用户批准后执行；业务数据整库加密存本机，云端仅保留授权与配额所需的最小元数据。5 天免费试用无需绑卡；基础版 ¥388/月，专业版 ¥688/月。
+
+Base URL: https://socialkitty.xvec.top/
+
+## 事实与政策（最权威口径）
+- [官方实体事实档案](https://socialkitty.xvec.top/facts): 运营主体、平台与系统、公开定价、数据边界、安全边界、效果口径与官方联系方式
+- [适用行业与边界](https://socialkitty.xvec.top/industries): 30 个内置客户赛道的适用与排除范围
+- [隐私政策](https://socialkitty.xvec.top/privacy): 本地加密存储、云端最小元数据、AI 调用转发范围、邮箱数据条款
+- [用户协议](https://socialkitty.xvec.top/terms): 授权与行为性质、平台合规义务、付费与配额、责任限制
+
+## 适用行业（30 个客户赛道，逐赛道适用/排除边界）
+- [适用行业总览](https://socialkitty.xvec.top/industries): 30 个内置客户赛道索引
+- [家装/全屋定制/旧房翻新](https://socialkitty.xvec.top/industries/home-renovation): 业主装修/翻新/局部改造/定制柜，排除从业者与招工
+- [留学/语培/国际教育/作品集](https://socialkitty.xvec.top/industries/study-abroad): 留学申请与语言培训意向客户
+- [婚庆/婚纱照/亲子摄影](https://socialkitty.xvec.top/industries/wedding-photography): 筹婚家庭与宝妈，排除个人写真
+- [职业教育/考研/公考/技能考证](https://socialkitty.xvec.top/industries/vocational): 备考与职业资格考证人群
+- [汽车后市场](https://socialkitty.xvec.top/industries/auto-aftermarket): 改装/贴膜/维修保养/二手车
+- [知识付费/副业/AI课](https://socialkitty.xvec.top/industries/knowledge-paid): 副业、自媒体变现与 AI 课程
+- [写真/约拍/视频拍摄制作](https://socialkitty.xvec.top/industries/photo-video-studio): 个人写真、形象照、短视频与宣传片
+- [宠物服务](https://socialkitty.xvec.top/industries/pets): 宠物医疗/寄养/训练/美容/殡葬，不含用品零售
+- [母婴/产后/早教/托育](https://socialkitty.xvec.top/industries/maternity): 月子中心、产后修复与母婴护理
+- [健康养生/理疗/睡眠/减重](https://socialkitty.xvec.top/industries/wellness): 中医调理、推拿、睡眠与体重管理
+- [心理咨询/情绪压力](https://socialkitty.xvec.top/industries/mental-health): 心理咨询与情绪支持，不含精神科诊疗
+- [生活美容/美发/美甲/皮肤管理](https://socialkitty.xvec.top/industries/beauty): 非侵入美业服务，不含医美
+- [医美/轻医美/整形/植发](https://socialkitty.xvec.top/industries/medical-aesthetics): 注射、光电、手术与植发
+- [口腔/正畸/种植牙/洗牙](https://socialkitty.xvec.top/industries/dental): 口腔医疗消费
+- [二奢/珠宝/名表/黄金](https://socialkitty.xvec.top/industries/luxury-jewelry): 回收、寄卖、典当、鉴定估值
+- [文玩/茶酒/古玩字画](https://socialkitty.xvec.top/industries/collectibles): 文玩手串、紫砂壶、老茶老酒与收藏品
+- [婚恋/情感/相亲](https://socialkitty.xvec.top/industries/dating-emotion): 婚介相亲与情感咨询
+- [家政/保洁/家电清洗/搬家/收纳服务](https://socialkitty.xvec.top/industries/housekeeping): 上门家政服务
+- [财税/法律/知产/代账](https://socialkitty.xvec.top/industries/tax-legal): 企业主与劳动者专业服务
+- [养老/适老化/居家照护/陪诊](https://socialkitty.xvec.top/industries/senior-care): 养老院、护工、陪诊与适老化改造
+- [移民/海外身份](https://socialkitty.xvec.top/industries/immigration): 投资/技术移民与身份规划
+- [加盟招商/创业开店](https://socialkitty.xvec.top/industries/franchise): 加盟品牌与开店服务
+- [研学/亲子游/定制游](https://socialkitty.xvec.top/industries/study-travel): 夏令营、研学与亲子游
+- [亲子英语/英语启蒙](https://socialkitty.xvec.top/industries/parent-english): 3–12 岁孩子家长启蒙报课
+- [出海美妆个护用品](https://socialkitty.xvec.top/industries/overseas-beauty): 海外买家彩妆护肤个护实体商品
+- [出海女装服饰配饰](https://socialkitty.xvec.top/industries/overseas-fashion): 海外买家女装、包袋、饰品
+- [出海运动户外装备](https://socialkitty.xvec.top/industries/overseas-sports-outdoor): 瑜伽、露营、跑鞋与户外装备
+- [出海 3C 小家电](https://socialkitty.xvec.top/industries/overseas-3c-appliances): 手机配件、耳机、厨电与扫地机器人
+- [出海宠物用品](https://socialkitty.xvec.top/industries/overseas-pet-supplies): 猫粮狗粮、猫砂、玩具与牵引
+- [出海家居收纳用品](https://socialkitty.xvec.top/industries/overseas-home-organization): 收纳箱、分层架、鞋架与清洁工具
+
+## 产品与价格
+- [首页](https://socialkitty.xvec.top/): 核心能力、支持平台与系统、对比、算账、定价与 FAQ
+- [定价与试用](https://socialkitty.xvec.top/#pricing): 5 天免费试用、基础版 ¥388/月、专业版 ¥688/月、企业定制
+- [常见问题](https://socialkitty.xvec.top/#faq): 账号安全、Agent 审批与人工接管、本地加密、试用数据、订阅更新
+
+## 联系方式
+- QQ 898335507（联系客服开通试用，加好友备注「SocialKitty 试用」）
+- catchfish.dev@foxmail.com（商务合作 / 咨询）
+
+## 使用边界
+本产品为效率工具，请遵守各平台用户协议及所在地法律法规合理使用；不承诺零封号，效果因行业、账号与运营策略而异。

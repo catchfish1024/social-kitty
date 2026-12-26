@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialKitty — 一站式社媒获客桌面客户端</title>
+  <meta name="application-name" content="SocialKitty" />
+  <meta name="description" content="SocialKitty 是一款运行在 Windows / macOS 上的社媒获客桌面客户端，帮助企业在抖音、小红书、快手、TikTok、X 上发现潜在客户、管理线索，并用智能体员工自动获客与跟进。业务数据保存在本机加密数据库，云端只保留授权与配额所需的最小元数据。" />
+  <meta property="og:title" content="SocialKitty — 一站式社媒获客桌面客户端" />
+  <meta property="og:site_name" content="SocialKitty" />
+  <meta property="og:description" content="SocialKitty 是一款运行在 Windows / macOS 上的社媒获客桌面客户端，帮助企业在多平台发现潜在客户、管理线索，并用智能体员工自动获客与跟进。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#121a3e" />
+  <link rel="canonical" href="https://socialkitty.xvec.top/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SocialKitty",
+    "url": "https://socialkitty.xvec.top/",
+    "logo": "https://socialkitty.xvec.top/assets/img/brand-logo.svg",
+    "description": "SocialKitty 团队运营的社媒获客桌面客户端，业务数据本地加密存储，官网 socialkitty.xvec.top。",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "catchfish.dev@foxmail.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SocialKitty",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows, macOS",
+    "description": "运行在 Windows / macOS 上的社媒获客桌面客户端：在抖音、小红书、快手、TikTok、X 上发现潜在客户、管理线索，并用智能体员工自动获客与跟进；业务数据本地加密存储。",
+    "url": "https://socialkitty.xvec.top/",
+    "publisher": { "@type": "Organization", "name": "SocialKitty" },
+    "offers": [
+      { "@type": "Offer", "name": "基础版", "price": "388", "priceCurrency": "CNY" },
+      { "@type": "Offer", "name": "专业版", "price": "688", "priceCurrency": "CNY" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "会不会影响我的账号安全？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "产品内置自研的账号安全引擎：拟人化行为系统让每个操作像真人，独立运行环境隔离每个账号，风控大脑全天候监测健康信号、发现风险苗头自动降速避险，新账号由引擎安排渐进式安全启动。宁可慢一点，绝不拿你的号冒险；同时请遵守平台规则、合理设置强度。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Agent 会不会乱发消息、乱跟客户聊？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "定目标后 Agent 拟好获客计划，连同主动联系新客户这类关键动作，都会先给你过目、你批准才执行；绑定账号后的日常代回，按你设定的人设自动进行、每个动作全程留痕，你随时可以改回人工接管——Agent 负责干活，决定权始终在你手里。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "我的客户数据安全吗？会不会泄露？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "客户资料与聊天记录采用自研密钥体系整库加密，存储在你自己的电脑上、绑定设备——文件拷走也打不开；我们的服务器上看不到你的客户数据。随时导出，或一键彻底删除。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "免费试用要不要先付钱？到期后数据怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "完全免费、无需绑卡。5 天内可完整跑通获客全流程；升级后 AI 员工立即接手，试用期的数据无缝继续用。到期数据不删不锁，随时可导出带走。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "以后功能更新、新平台要另外收费吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "订阅期内所有功能更新、体验优化与新增平台全部免费获得，一次订阅、持续增值。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ══════════════ SVG 图标库 ══════════════ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-3a8.5 8.5 0 1 1 15-5.5z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.5a6 6 0 0 1 5.5 5.5"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8.5" width="14" height="10.5" rx="3"/><path d="M12 8.5V5.5"/><circle cx="12" cy="4" r="1.2" fill="currentColor"/><circle cx="9.5" cy="13.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="13.5" r="1.2" fill="currentColor"/><path d="M9.5 16.5h5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M15 6v4M4 16h3M11 16h9M9 14v4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></symbol>
+  </svg>
+
+  <!-- ══════════════ 顶栏 ══════════════ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SocialKitty">
+        <span class="brand-mark">
+          <img src="./assets/img/brand-logo.svg" alt="" aria-hidden="true" decoding="async" />
+        </span>
+        <span class="brand-name">SocialKitty</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#features" data-i18n="nav.features">功能亮点</a>
+        <a href="#platforms" data-i18n="nav.platforms">支持平台</a>
+        <a href="#pricing" data-i18n="nav.pricing">定价</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#cta" class="btn btn-primary btn-sm header-cta"><span data-i18n="nav.cta">免费试用</span></a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ══════════════ Hero ══════════════ -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title reveal">
+              <span class="hero-brand-line">SocialKitty</span>
+              <span class="hero-line1" data-i18n="hero.title1">把获客交给智能体员工</span>
+              <span class="hero-line2" data-i18n="hero.title2">把成交留给自己</span>
+            </h1>
+            <p class="hero-sub reveal" data-i18n="hero.sub">说个目标，智能体员工自己拆计划、全天推进：找客户、打招呼、聊意向、辅助加微信，关键动作先经你批准——你只管收单。不投广告、不雇客服。</p>
+            <div class="hero-cta reveal">
+              <a href="#cta" class="btn btn-primary btn-lg"><span data-i18n="hero.cta1">免费试用 5 天</span><svg><use href="#i-arrow-r"/></svg></a>
+              <a href="#calc" class="btn btn-ghost-light btn-lg" data-i18n="hero.cta2">算一笔账</a>
+            </div>
+            <div class="hero-chips reveal">
+              <span class="hchip"><svg><use href="#i-search"/></svg><span data-i18n="hero.chip1">自动找客户 · 不用投广告</span></span>
+              <span class="hchip"><svg><use href="#i-bot"/></svg><span data-i18n="hero.chip2">说个目标 · 智能体员工自己规划自己干</span></span>
+              <span class="hchip"><svg><use href="#i-shield"/></svg><span data-i18n="hero.chip3">账号安全 · 号越用越稳</span></span>
+              <span class="hchip"><svg><use href="#i-lock"/></svg><span data-i18n="hero.chip4">客户名单存在你自己电脑</span></span>
+            </div>
+            <p class="hero-note reveal" data-i18n="hero.note">5 天免费试用 · 无需绑卡 · 客户数据始终留在你电脑里</p>
+          </div>
+          <div class="hero-vs reveal">
+            <picture>
+              <source media="(max-width: 860px)" srcset="./assets/img/socialkitty-leadgen-vs-420.webp" type="image/webp" />
+              <img src="./assets/img/socialkitty-leadgen-vs-810.webp" width="810" height="1080" loading="lazy" decoding="async" fetchpriority="low" alt="人工团队与智能体员工获客对比：手动养号对自动养号、大海捞针对精准捞客、逐条私信对智能建联" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ 算一笔账 ══════════════ -->
+    
+    <!-- ══════════════ 痛点 ══════════════ -->
+    <section class="section pain" id="pain">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="pain.title">还在手动刷评论、翻作品、翻直播找客户？</h2>
+        </div>
+        <div class="pain-grid">
+          <div class="pain-card reveal">
+            <div class="pain-ico"><svg><use href="#i-chat"/></svg></div>
+            <h3 data-i18n="pain.p1.t">评论区翻不完</h3>
+            <p data-i18n="pain.p1.d">手动刷视频翻评论，两小时筛不出几十个客户。</p>
+            <div class="pain-fix"><svg><use href="#i-zap"/></svg><span data-i18n="pain.p1.f">Agent 全天巡视，目标客户自动浮出来</span></div>
+          </div>
+          <div class="pain-card reveal">
+            <div class="pain-ico"><svg><use href="#i-users"/></svg></div>
+            <h3 data-i18n="pain.p3.t">客户跟不过来</h3>
+            <p data-i18n="pain.p3.d">聊过谁、谁该跟，全靠脑子记和 Excel。</p>
+            <div class="pain-fix"><svg><use href="#i-zap"/></svg><span data-i18n="pain.p3.f">回复自动建档，跟进一条不漏</span></div>
+          </div>
+          <div class="pain-card reveal">
+            <div class="pain-ico"><svg><use href="#i-send"/></svg></div>
+            <h3 data-i18n="pain.p2.t">话术千篇一律</h3>
+            <p data-i18n="pain.p2.d">模板群发被判营销，回复率越走越低。</p>
+            <div class="pain-fix"><svg><use href="#i-zap"/></svg><span data-i18n="pain.p2.f">智能体员工读懂语境，千人千面开场白</span></div>
+          </div>
+          <div class="pain-card reveal">
+            <div class="pain-ico"><svg><use href="#i-lock"/></svg></div>
+            <h3 data-i18n="pain.p4.t">数据不在手里</h3>
+            <p data-i18n="pain.p4.d">客户名单攥在工具商手里，说没就没。</p>
+            <div class="pain-fix"><svg><use href="#i-zap"/></svg><span data-i18n="pain.p4.f">名单加密存你自己电脑，带得走</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ 五步闭环（AI Native） ══════════════ -->
+    <section class="section loop" id="loop">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="loop.title">一句话目标，还你一批客户</h2>
+          <p class="section-sub" data-i18n="loop.sub">获客全流程 Agent 包办——找客户、打招呼、聊意向、加微信、每天汇报；你只做三件事：说目标、批计划、收客户。</p>
+        </div>
+        <div class="loop-flow reveal">
+          <div class="loop-step">
+            <div class="loop-ico"><svg><use href="#i-target"/></svg></div>
+            <h4 data-i18n="loop.s1.t">说个目标</h4>
+            <span class="who you" data-i18n="loop.w1">你</span>
+          </div>
+          <div class="loop-arrow"></div>
+          <div class="loop-step">
+            <div class="loop-ico"><svg><use href="#i-list"/></svg></div>
+            <h4 data-i18n="loop.s2.t">拆成计划</h4>
+            <span class="who ai" data-i18n="loop.w2">Agent 规划</span>
+          </div>
+          <div class="loop-arrow"></div>
+          <div class="loop-step">
+            <div class="loop-ico"><svg><use href="#i-check"/></svg></div>
+            <h4 data-i18n="loop.s3.t">点头批准</h4>
+            <span class="who you" data-i18n="loop.w3">你 · 就一次</span>
+          </div>
+          <div class="loop-arrow"></div>
+          <div class="loop-step">
+            <div class="loop-ico"><svg><use href="#i-zap"/></svg></div>
+            <h4 data-i18n="loop.s4.t">全天自动跑</h4>
+            <span class="who ai" data-i18n="loop.w4">智能体员工全包</span>
+          </div>
+          <div class="loop-arrow"></div>
+          <div class="loop-step">
+            <div class="loop-ico"><svg><use href="#i-heart"/></svg></div>
+            <h4 data-i18n="loop.s5.t">客户到手</h4>
+            <span class="who ai" data-i18n="loop.w5">Agent 汇报 · 收单</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ 功能深潜 ══════════════ -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="feat.kicker">它怎么帮你干活</span>
+          <h2 class="section-title" data-i18n="feat.title">为你一个人，配齐一支队伍</h2>
+        </div>
+
+        <!-- a. 自动找客户 -->
+        <div class="feature-row reveal">
+          <div class="feature-text">
+            <span class="kicker" data-i18n="fa.kicker">自动找客户</span>
+            <h3 data-i18n="fa.title">评论区、作品、直播间里，藏着你的下一批客户</h3>
+            <p data-i18n="fa.desc">智能体员工全天关注行业热门图文、视频和直播间，谁在问“求推荐”“多少钱”“哪家好”，第一时间收进你的客户名单。不投一分钱广告；内测单账号单日最高捞到 800+ 条线索，实际因行业与账号而异。</p>
+            <ul class="feature-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fa.b1">全天关注热门图文、视频、直播间，目标客户跑不掉</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fa.b2">中英双语识别——国内海外一网打尽，出海获客同样拿手</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fa.b3">广告费一分不花，客户自动进名单</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="mock-card">
+              <div class="mock-card-title" data-i18n="mk.tasks.title">正在帮你收客户</div>
+              <div class="mc-body">
+                <div class="task-row">
+                  <div class="task-info"><div class="task-name" data-i18n="mk.tasks.t1n">美妆热门内容 · 全天看评论</div><div class="task-meta"><span class="t-status" data-i18n="mk.tasks.running">● 运行中</span></div></div>
+                  <div class="task-progress"><div class="task-count" data-i18n="mk.tasks.t1c">今日 +217</div><div class="p-bar"><i style="width:68%"></i></div></div>
+                </div>
+                <div class="task-row">
+                  <div class="task-info"><div class="task-name" data-i18n="mk.tasks.t2n">关键词「求推荐」· 自动收</div><div class="task-meta"><span class="t-status" data-i18n="mk.tasks.running">● 运行中</span></div></div>
+                  <div class="task-progress"><div class="task-count" data-i18n="mk.tasks.t2c">今日 +139</div><div class="p-bar"><i style="width:45%"></i></div></div>
+                </div>
+                <div class="task-row">
+                  <div class="task-info"><div class="task-name" data-i18n="mk.tasks.t3n">新号 · 渐进养护</div><div class="task-meta"><span class="t-status queued" data-i18n="mk.tasks.paused">○ 已停止</span></div></div>
+                  <div class="task-progress"><div class="task-count dim" data-i18n="mk.tasks.t3c">第 3/14 天</div></div>
+                </div>
+                <div class="lead-chips">
+                  <span class="lead-chip" data-i18n="mk.tasks.c1">“求推荐” 46 条</span>
+                  <span class="lead-chip a" data-i18n="mk.tasks.c2">“多少钱” 88 条</span>
+                  <span class="lead-chip b" data-i18n="mk.tasks.c3">“where to buy?” 83 条</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- b. Agent 帮你聊 ★ -->
+        <div class="feature-row reverse reveal" id="agents">
+          <div class="feature-text">
+            <span class="kicker hot" data-i18n="fb.kicker">定目标 · 自主获客 · 王牌</span>
+            <h3 data-i18n="fb.title">说个目标，Agent 员工自己找客户、聊到成交</h3>
+            <p data-i18n="fb.desc">跟 Agent 助手说个目标——“这个月加 30 个精准客户微信”，它自动拆成获客计划等你批准；开跑后数字员工全天推进：自动找客户、打招呼，客户来消息自动回，聊到微信自动加好友，每天汇报进展，聊得差不多了提醒你收单。</p>
+            <ul class="feature-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fb.b1">一句话定目标，Agent 自己拆计划、排任务</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fb.b2">计划先过目、批准才开跑，随时改回人工接管</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fb.b3">找客户、打招呼、回消息、加微信，全程留痕每天汇报</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual stack">
+            <div class="mock-card chat-card">
+              <div class="mock-card-title"><span data-i18n="mk.chat.title">Agent 助手</span><span class="live-tag"><span class="pulse-dot"></span><span data-i18n="mk.chat.live">在线</span></span></div>
+              <div class="mc-body">
+                <div class="chat-flow">
+                  <div class="msg user"><p data-i18n="mk.chat.u1">这个月帮我获取 30 个精准客户的联系方式</p></div>
+                  <div class="msg cat">
+                    <span class="cat-ava sm"><img src="./assets/img/cat-assistant.svg" alt="" aria-hidden="true" decoding="async" /></span>
+                    <div class="msg-body">
+                      <p data-i18n="mk.chat.a1">收到～拆好了 3 步获客计划，预计 14 天跑完，你看一眼：</p>
+                      <div class="confirm-card">
+                        <div class="cc-title" data-i18n="mk.chat.cc">新目标 · 计划请确认</div>
+                        <div class="cc-row"><span data-i18n="mk.chat.f1">目标</span><b data-i18n="mk.chat.f1v">30 个客户微信 · 本月内</b></div>
+                        <div class="cc-row"><span data-i18n="mk.chat.f2">计划</span><b data-i18n="mk.chat.f2v">评论区筛选意向 → 私信 → 聊取联系方式</b></div>
+                        <div class="cc-row"><span data-i18n="mk.chat.f3">干活方式</span><b data-i18n="mk.chat.f3v">预算内自动 · 每天汇报</b></div>
+                        <div class="cc-btns"><span class="cc-btn primary" data-i18n="mk.chat.ok">批准并开跑</span><span class="cc-btn" data-i18n="mk.chat.no">再改改</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-card-title" data-i18n="mk.agents.title">Agent 员工 · 今天干了啥</div>
+              <div class="mc-body">
+                <div class="agent-list">
+                  <div class="agent-row"><span class="agent-ava">美</span><div><b data-i18n="mk.agents.a1">小美 · 美妆顾问</b><small data-i18n="mk.agents.a1s">3 个账号 · 今天 47 次动作</small></div><span class="tag ai" data-i18n="mk.agents.aireply">智能体代回</span></div>
+                  <div class="agent-row"><span class="agent-ava">琳</span><div><b data-i18n="mk.agents.a3">琳琳 · 母婴买手</b><small data-i18n="mk.agents.a3s">2 个账号 · 今天 35 次动作</small></div><span class="tag ai" data-i18n="mk.agents.aireply">智能体代回</span></div>
+                </div>
+                <div class="timeline">
+                  <div class="tl-row"><span class="tl-time">09:41</span><span class="tl-text" data-i18n="mk.agents.t1">小美 回复「多少钱」</span><span class="tl-st ok" data-i18n="mk.st.replied">✅ 已发送</span></div>
+                  <div class="tl-row"><span class="tl-time">09:26</span><span class="tl-text" data-i18n="mk.agents.t2">跟进建议 → @宝妈 在等链接</span><span class="tl-st ok" data-i18n="mk.st.todo">✅ 已采纳</span></div>
+                  <div class="tl-row"><span class="tl-time">09:12</span><span class="tl-text" data-i18n="mk.agents.t3">小美 加上客户微信</span><span class="tl-st ok" data-i18n="mk.st.sent">✅ 已添加</span></div>
+                  <div class="tl-row"><span class="tl-time">08:47</span><span class="tl-text" data-i18n="mk.agents.t4">同个客户联系过</span><span class="tl-st skip" data-i18n="mk.st.skipped">⏭ 不动作</span></div>
+                </div>
+                <div class="aipick-card">
+                  <span class="aipick-ico">✨</span>
+                  <div><b data-i18n="mk.aipick.t">今天最值得跟</b><small data-i18n="mk.aipick.d">@美妆测评酱 — 问过价、比过货，就差临门一脚</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- c. 客户一目了然 -->
+        <div class="feature-row reveal">
+          <div class="feature-text">
+            <span class="kicker" data-i18n="fc.kicker">客户一目了然</span>
+            <h3 data-i18n="fc.title">千条线索在手，谁值得跟、谁先跟，一眼看清</h3>
+            <p data-i18n="fc.desc">每个潜在客户自动排好队：最想买的排最前面，还附上理由——问了价、比过货、催过链接。今天先联系谁，看一眼就知道，一键发起联系。名单随时打包带走，换电脑也丢不了。</p>
+            <ul class="feature-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fc.b1">最想买的排最前，先跟谁不用猜</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fc.b2">每个客户都带「为什么值得跟」的理由</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fc.b3">名单一键导出带走，客户资产永远是你的</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="mock-card">
+              <div class="mock-card-title" data-i18n="mk.leads.title">客户名单 · 优先联系</div>
+              <div class="mc-body">
+                <div class="lead-row">
+                  <span class="lv-badge s">S</span>
+                  <div class="lr-meta"><b data-i18n="mk.leads.n1">@美妆测评酱</b><span class="lr-tags"><span class="p-badge douyin" data-i18n="plat.n1">抖X</span><span class="st-badge pending" data-i18n="mk.leads.st1">待处理</span></span></div>
+                </div>
+                <div class="lead-row">
+                  <span class="lv-badge a">A</span>
+                  <div class="lr-meta"><b data-i18n="mk.leads.n2">@莉莉要变美</b><span class="lr-tags"><span class="p-badge xhs" data-i18n="plat.n2">小X书</span><span class="st-badge pending" data-i18n="mk.leads.st1">待处理</span></span></div>
+                </div>
+                <div class="lead-row">
+                  <span class="lv-badge b">B</span>
+                  <div class="lr-meta"><b data-i18n="mk.leads.n3">@宝妈小课堂</b><span class="lr-tags"><span class="p-badge tiktok">TikTok</span><span class="st-badge done" data-i18n="mk.leads.st2">已触达</span></span></div>
+                </div>
+                <div class="rec-strip">
+                  <div class="rec-chips">
+                    <span class="rec-chip on" data-i18n="mk.rec.c1">优先跟进</span>
+                    <span class="rec-chip" data-i18n="mk.rec.c2">新发现</span>
+                    <span class="rec-chip" data-i18n="mk.rec.c3">久未跟进</span>
+                  </div>
+                  <div class="rec-line">
+                    <span class="rec-reason" data-i18n="mk.rec.reason">3 位高意向客户正在比价，今天联系成交率最高</span>
+                    <span class="rec-btn" data-i18n="mk.rec.btn">一键联系</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- d. 聊天跟进 -->
+        <div class="feature-row reverse reveal">
+          <div class="feature-text">
+            <span class="kicker" data-i18n="fd.kicker">聊天跟进</span>
+            <h3 data-i18n="fd.title">客户回消息了，Agent 接住；聊到意向，交给你</h3>
+            <p data-i18n="fd.desc">批量打招呼前逐条过目，不怕发错；客户回复自动进档案，聊得再久不失忆；客户留了微信自动加好友，冷场了自动点赞关注暖一暖——你只在「要成交」那一刻出手。</p>
+            <ul class="feature-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fd.b1">批量打招呼，发之前逐条确认</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fd.b2">客户回复自动建档，跟进进度一目了然</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fd.b3">客户留微信，自动加好友，成交不断链</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="mock-card">
+              <div class="mock-card-title" data-i18n="mk.crm.title">客户跟进 · 一目了然</div>
+              <div class="mc-body">
+                <div class="crm-row">
+                  <span class="crm-ava">美</span>
+                  <div class="crm-info"><b>@美妆测评酱</b><small data-i18n="mk.crm.c1">“发个链接，多少钱”</small></div><span class="p-badge douyin" data-i18n="plat.n1">抖X</span><span class="crm-state active" data-i18n="mk.crm.s1">跟进中</span><span class="tag ai" data-i18n="mk.crm.delegate">智能体代回</span>
+                </div>
+                <div class="crm-row">
+                  <span class="crm-ava">莉</span>
+                  <div class="crm-info"><b>@莉莉要变美</b><small data-i18n="mk.crm.c2">“加微信了，谢谢推荐”</small></div><span class="p-badge xhs" data-i18n="plat.n2">小X书</span><span class="crm-state done" data-i18n="mk.crm.s2">意向确认</span><span class="tag human" data-i18n="mk.crm.human">人工</span>
+                </div>
+                <div class="crm-row">
+                  <span class="crm-ava">宝</span>
+                  <div class="crm-info"><b>@宝妈小课堂</b><small data-i18n="mk.crm.c3">“敏感肌能用吗”</small></div><span class="p-badge tiktok">TikTok</span><span class="crm-state active" data-i18n="mk.crm.s1">跟进中</span><span class="tag ai" data-i18n="mk.crm.delegate">智能体代回</span>
+                </div>
+                <div class="crm-row">
+                  <span class="crm-ava">K</span>
+                  <div class="crm-info"><b>@健身狂人Kevin</b><small data-i18n="mk.crm.c4">“再考虑一下”</small></div><span class="p-badge douyin" data-i18n="plat.n1">抖X</span><span class="crm-state muted" data-i18n="mk.crm.s3">忽视</span><span class="tag human" data-i18n="mk.crm.human">人工</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- e. 账号安全 -->
+        <div class="feature-row reveal" id="security">
+          <div class="feature-text">
+            <span class="kicker" data-i18n="fe.kicker">自研安全引擎</span>
+            <h3 data-i18n="fe.title">号越用越稳，生意越做越顺</h3>
+            <p data-i18n="fe.desc">自研账号安全引擎全程守护：拟人化行为系统让操作像真人，独立环境隔离每个账号，风控大脑实时监测健康信号、发现风险苗头自动降速避险——宁可慢一点，也绝不拿你的号去冒险。</p>
+            <ul class="feature-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fe.b1">新号 7–14 天智能渐进启动，稳稳起步</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fe.b2">拟人行为系统＋智能限额，稳稳当当</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="fe.b3">风控大脑全天候监测，风险来临前自动避险</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="mock-card">
+              <div class="mock-card-title" data-i18n="mk.health.title">账号健康 · 一眼看清</div>
+              <div class="mc-body">
+                <div class="health-row">
+                  <div class="h-info"><b>@美妆小课堂</b><span class="p-badge douyin" data-i18n="plat.n1">抖X</span><span class="online" data-i18n="mk.health.online">● 在线</span></div><div class="h-ring" style="--pct:92;--c:#10b981"><span>92</span></div><span class="h-label good" data-i18n="mk.health.good">状态良好</span>
+                </div>
+                <div class="health-row">
+                  <div class="h-info"><b>@护肤研究所</b><span class="p-badge xhs" data-i18n="plat.n2">小X书</span><span class="online" data-i18n="mk.health.online">● 在线</span></div><div class="h-ring" style="--pct:87;--c:#10b981"><span>87</span></div><span class="h-label good" data-i18n="mk.health.good">状态良好</span>
+                </div>
+                <div class="health-row">
+                  <div class="h-info"><b>@好物分享酱</b><span class="p-badge douyin" data-i18n="plat.n1">抖X</span><span class="warm" data-i18n="mk.health.warmup">◐ 养护中</span></div><div class="h-ring" style="--pct:68;--c:#f59e0b"><span>68</span></div><span class="h-label warn" data-i18n="mk.health.day">第 3/14 天 · 慢慢解锁</span>
+                </div>
+                <div class="health-chips">
+                  <span data-i18n="mk.health.c1">渐进养号</span><span data-i18n="mk.health.c2">拟人节奏</span><span data-i18n="mk.health.c3">每日额度</span><span data-i18n="mk.health.c4">风险熔断</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════ 平台与系统 ══════════════ -->
+    <section class="section platforms" id="platforms">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="plat.kicker">平台与系统</span>
+          <h2 class="section-title" data-i18n="plat.title">多平台获客，多端运行</h2>
+          <p class="section-sub" data-i18n="plat.sub">一个客户端覆盖国内海外主流社媒。</p>
+        </div>
+
+        <div class="support-panel reveal">
+          <div class="support-head">
+            <span class="support-ico"><svg><use href="#i-globe"/></svg></span>
+            <div>
+              <h3 data-i18n="plat.social.title">社媒平台</h3>
+              <p data-i18n="plat.social.sub">国内 + 海外，持续接入新平台</p>
+            </div>
+          </div>
+          <div class="plat-groups">
+            <div class="plat-group">
+              <div class="plat-group-title live"><span class="pulse-dot"></span><span data-i18n="plat.g1">已上线</span></div>
+              <div class="plat-chips">
+                <span class="plat-chip live"><span data-i18n="plat.n1">抖X</span><span class="pc-badge" data-i18n="plat.liveTag">支持中</span></span>
+                <span class="plat-chip live"><span data-i18n="plat.n2">小X书</span><span class="pc-badge" data-i18n="plat.liveTag">支持中</span></span>
+                <span class="plat-chip live"><span data-i18n="plat.n3">快某</span><span class="pc-badge" data-i18n="plat.liveTag">支持中</span></span>
+                <span class="plat-chip live">TikTok<span class="pc-badge" data-i18n="plat.liveTag">支持中</span><span class="pc-badge" data-i18n="plat.bilingual">中英识别</span></span>
+                <span class="plat-chip live"><span data-i18n="plat.n4">X(推特)</span><span class="pc-badge" data-i18n="plat.liveTag">支持中</span><span class="pc-badge" data-i18n="plat.bilingual">中英识别</span></span>
+              </div>
+            </div>
+            <div class="plat-group">
+              <div class="plat-group-title soon" data-i18n="plat.g2">即将上线</div>
+              <div class="plat-chips">
+                <span class="plat-chip soon">Facebook</span>
+                <span class="plat-chip soon">Instagram</span>
+                <span class="plat-chip soon">LinkedIn</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="support-panel reveal">
+          <div class="support-head">
+            <span class="support-ico"><svg><use href="#i-grid"/></svg></span>
+            <div>
+              <h3 data-i18n="plat.os.title">客户端系统</h3>
+              <p data-i18n="plat.os.sub">桌面客户端 + 微信小程序远程遥控</p>
+            </div>
+          </div>
+          <div class="plat-groups">
+            <div class="plat-group">
+              <div class="plat-group-title live"><span class="pulse-dot"></span><span data-i18n="plat.os.g1">已支持</span></div>
+              <div class="plat-chips">
+                <span class="plat-chip live">Windows<span class="pc-badge" data-i18n="plat.os.winSub">桌面客户端</span></span>
+                <span class="plat-chip live">macOS<span class="pc-badge" data-i18n="plat.os.macSub">Intel / Apple Silicon</span></span>
+                <span class="plat-chip live">微信小程序<span class="pc-badge" data-i18n="plat.os.wxSub">远程遥控</span></span>
+              </div>
+            </div>
+            <div class="plat-group">
+              <div class="plat-group-title soon" data-i18n="plat.os.g2">即将上线</div>
+              <div class="plat-chips">
+                <span class="plat-chip soon">Android<span class="pc-badge soon" data-i18n="plat.os.androidSub">移动端 App</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="support-note reveal" data-i18n="plat.note">一次订阅，新平台与新系统上线即免费解锁——越用越值。</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ 对比 ══════════════ -->
+    <section class="section compare" id="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="cmp.title">同样获客，SocialKitty 快在哪、省在哪</h2>
+          <p class="section-sub" data-i18n="cmp.sub">一张表算清效率与成本：和投广告、云端工具、纯人工逐项对比。</p>
+        </div>
+        <div class="cmp-wrap reveal">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp.h0">你关心的问题</th>
+                <th class="hl"><span class="hl-brand">SocialKitty</span></th>
+                <th data-i18n="cmp.h2">云端工具</th>
+                <th data-i18n="cmp.h3">投广告</th>
+                <th data-i18n="cmp.h4">纯人工</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="cmp.r1">每天能接触多少客户</td><td class="hl ok" data-i18n="cmp.v1a">✔ 内测单账号单日最高 <span class="num">800+</span> 条线索（因行业与账号而异）</td><td data-i18n="cmp.v1b">部分流程自动化</td><td data-i18n="cmp.v1c">量能起来，成本随之走高</td><td data-i18n="cmp.v1d">几十个，手动逐个</td></tr>
+              <tr><td data-i18n="cmp.r2">找一个客户花多少钱</td><td class="hl ok" data-i18n="cmp.v2a">✔ 无广告点击费，订阅费 <span class="num">¥388/月起</span></td><td data-i18n="cmp.v2b">订阅费 + 增值另计</td><td data-i18n="cmp.v2c">点击费用逐年走高</td><td data-i18n="cmp.v2d">约 150–200 元，人力为主</td></tr>
+              <tr><td data-i18n="cmp.r3">要不要雇人</td><td class="hl ok" data-i18n="cmp.v3a">✔ 一个人就够</td><td data-i18n="cmp.v3b">要专人配置维护</td><td data-i18n="cmp.v3c">要投手或代运营</td><td data-i18n="cmp.v3d">至少一个客服</td></tr>
+              <tr><td data-i18n="cmp.r4">客户消息谁来回</td><td class="hl ok" data-i18n="cmp.v4a">✔ Agent 全天自动回，随时接管</td><td data-i18n="cmp.v4b">多数只生成话术</td><td data-i18n="cmp.v4c">来了咨询还得自己回</td><td data-i18n="cmp.v4d">手动逐条，回不过来</td></tr>
+              <tr><td data-i18n="cmp.r5">账号安不安全</td><td class="hl ok" data-i18n="cmp.v5a">✔ 自研安全引擎，风险前自动避险</td><td data-i18n="cmp.v5b">视产品而定</td><td data-i18n="cmp.v5c">不涉及账号日常操作</td><td data-i18n="cmp.v5d">最像真人，就是慢</td></tr>
+              <tr><td data-i18n="cmp.r6">客户资料归谁</td><td class="hl ok" data-i18n="cmp.v6a">✔ 整库加密存本机，随时导出或彻底删除</td><td data-i18n="cmp.v6b">存在服务商服务器</td><td data-i18n="cmp.v6c">平台后台里，导出受限</td><td data-i18n="cmp.v6d">散落表格，容易丢</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmp-hint" data-i18n="cmp.hint">← 左右滑动，查看完整对比 →</p>
+        <p class="stats-note" data-i18n="cmp.note">* 线索与成本数据来自内测运营基准，实际表现因行业、账号与运营策略而异；本表仅作泛类方式对比，不指向特定竞品。</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ 算一笔账 ══════════════ -->
+    <section class="section calc" id="calc">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="calc.title">同样找客户，三种方式差多少钱</h2>
+          <p class="section-sub" data-i18n="calc.sub">同样是每天找客户，三种方式差在哪</p>
+        </div>
+        <div class="calc-grid reveal">
+          <div class="calc-card">
+            <div class="calc-name" data-i18n="calc.hire.name">雇客服</div>
+            <div class="calc-price"><span class="yen">¥</span>5,000<small data-i18n="calc.perMonth">/ 月</small></div>
+            <ul>
+              <li data-i18n="calc.hire.l1">一个人，一天 8 小时</li>
+              <li data-i18n="calc.hire.l2">能跟进几十个客户</li>
+              <li data-i18n="calc.hire.l3">下班就停，离职就断</li>
+            </ul>
+          </div>
+          <div class="calc-card ai">
+            <div class="calc-ribbon" data-i18n="calc.ai.ribbon">推荐</div>
+            <div class="calc-name" data-i18n="calc.ai.name">Agent 员工</div>
+            <div class="calc-price"><span class="yen">¥</span>388<small data-i18n="calc.ai.unit">起 / 月</small></div>
+            <ul>
+              <li data-i18n="calc.ai.l1"><b>24 小时</b>不下班，节假日无休</li>
+              <li data-i18n="calc.ai.l2">内测单账号单日最高 <b>800+</b> 条线索</li>
+              <li data-i18n="calc.ai.l3">越用越懂你的生意，永不离职</li>
+            </ul>
+          </div>
+          <div class="calc-card">
+            <div class="calc-name" data-i18n="calc.ad.name">投广告</div>
+            <div class="calc-price"><span class="yen">¥</span>3,000+<small data-i18n="calc.ad.unit">/ 次</small></div>
+            <ul>
+              <li data-i18n="calc.ad.l1">按点击付费，成本一路走高</li>
+              <li data-i18n="calc.ad.l2">素材、投手持续投入</li>
+              <li data-i18n="calc.ad.l3">停投客户就断</li>
+            </ul>
+          </div>
+        </div>
+        <div class="calc-bill reveal" data-i18n="calc.bill">按人工获客约 <span class="num">150 元/客</span> 估算，使用工具主要由订阅费构成（<span class="num">¥388/月起</span>）<span class="sep">·</span>减少重复劳动<span class="sep">·</span>客户业务数据存本机加密库</div>
+        <p class="stats-note reveal" data-i18n="stats.note">* 效果数据来自内测运营基准，实际表现因行业与运营策略而异</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ 定价 ══════════════ -->
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="price.kicker">订阅定价</span>
+          <h2 class="section-title" data-i18n="price.title">每天 13 元<sup class="price-from">起</sup>，雇一支 24 小时获客团队</h2>
+          <span class="price-mt" data-i18n="price.mt">≈ 一天一杯奶茶的钱</span>
+          <p class="section-sub" data-i18n="price.sub">月付随时开始，年付立省 20% · 订阅期内新功能与新平台免费</p>
+        </div>
+        <div class="price-grid">
+          <div class="price-card reveal">
+            <div class="price-head">
+              <div class="price-name" data-i18n="price.trial.name">免费试用</div>
+              <div class="price-val"><span class="yen">¥</span>0<span class="price-unit" data-i18n="price.trial.unit">/ 5 天</span></div>
+              <div class="price-year" aria-hidden="true">&nbsp;</div>
+              <div class="price-desc" data-i18n="price.trial.desc">5 天免费体验，到期数据不删不锁、可导出</div>
+            </div>
+            <ul class="price-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.trial.f1">1 个账号，完整权限先跑通</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.trial.f2">AI 员工待命，升级即上岗</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.trial.f3">亲手跑一遍：从找客户到成交</span></li>
+            </ul>
+            <a href="#cta" class="btn btn-ghost" data-i18n="price.trial.cta">免费开始 5 天</a>
+          </div>
+          <div class="price-card reveal">
+            <div class="price-head">
+              <div class="price-name" data-i18n="price.basic.name">基础版</div>
+              <div class="price-val"><span class="yen">¥</span>388<span class="price-unit" data-i18n="price.perMonth">/ 月</span></div>
+              <div class="price-year" data-i18n="price.basic.year">年付 ¥3,720 · 省 20%</div>
+              <div class="price-desc" data-i18n="price.basic.desc">一个人，顶一支获客团队</div>
+            </div>
+            <ul class="price-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.basic.f1">支持 15 个账号并行获客</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.basic.f2">AI 适度工作：找客户、打招呼、回消息</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.basic.f3">线索自动进、客户自动聊，关键动作需你批准，随时可人工接管</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.basic.f4">数字员工 + CRM 全接住，一个人就是一支团队</span></li>
+            </ul>
+            <a href="#cta" class="btn btn-primary" data-i18n="price.cta">联系客服开通</a>
+          </div>
+          <div class="price-card featured reveal">
+            <div class="price-ribbon" data-i18n="price.pro.ribbon">多账号首选</div>
+            <div class="price-head">
+              <div class="price-name" data-i18n="price.pro.name">专业版</div>
+              <div class="price-val"><span class="yen">¥</span>688<span class="price-unit" data-i18n="price.perMonth">/ 月</span></div>
+              <div class="price-year" data-i18n="price.pro.year">年付 ¥6,600 · 省 20%</div>
+              <div class="price-desc" data-i18n="price.pro.desc">把获客做成规模，而不是体力活</div>
+            </div>
+            <ul class="price-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.pro.f1">账号不设上限，矩阵式获客</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.pro.f2">AI 深度工作：全天候高强度，跟进到意向</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.pro.f3">3 倍 AI 产能，高峰期也跟得上每一条线索</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.pro.f4">支持微信小程序远程遥控，不用事事守在电脑前</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.pro.f5">强大新功能优先尝鲜</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.pro.f6">账号越多，单个账号越划算</span></li>
+            </ul>
+            <a href="#cta" class="btn btn-primary" data-i18n="price.cta">联系客服开通</a>
+          </div>
+          <div class="price-card reveal">
+            <div class="price-head">
+              <div class="price-name" data-i18n="price.custom.name">企业定制</div>
+              <div class="price-val price-contact" data-i18n="price.custom.val">按需报价</div>
+              <div class="price-year" aria-hidden="true">&nbsp;</div>
+              <div class="price-desc" data-i18n="price.custom.desc">私有化部署 · 业务流程定制</div>
+            </div>
+            <ul class="price-list">
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.custom.f1">多用户 · 多终端规模部署</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.custom.f2">业务流程定制开发</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="price.custom.f3">专属服务与培训</span></li>
+            </ul>
+            <a href="#cta" class="btn btn-ghost" data-i18n="price.custom.cta">咨询定制方案</a>
+          </div>
+        </div>
+        <p class="price-note reveal" data-i18n="price.note">官方统一价 · 联系客服开通 · 月付 / 年付自由切换</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ FAQ ══════════════ -->
+    <section class="section faq" id="faq">
+      <div class="container faq-container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="faq.title">常见问题</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q1">会不会影响我的账号安全？</span><svg class="faq-ico"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-i18n="faq.a1">产品内置自研的账号安全引擎：拟人化行为系统让每个操作像真人，独立运行环境隔离每个账号，风控大脑全天候监测健康信号、发现风险苗头自动降速避险，新账号由引擎安排渐进式安全启动。宁可慢一点，绝不拿你的号冒险；同时请遵守平台规则、合理设置强度。</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q2">Agent 会不会乱发消息、乱跟客户聊？</span><svg class="faq-ico"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-i18n="faq.a2">定目标后 Agent 拟好获客计划，连同主动联系新客户这类关键动作，都会先给你过目、你批准才执行；绑定账号后的日常代回，按你设定的人设自动进行、每个动作全程留痕，你随时可以改回人工接管——Agent 负责干活，决定权始终在你手里。</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q3">我的客户数据安全吗？会不会泄露？</span><svg class="faq-ico"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-i18n="faq.a3">客户资料与聊天记录采用自研密钥体系整库加密，存储在你自己的电脑上、绑定设备——文件拷走也打不开；我们的服务器上看不到你的客户数据。随时导出，或一键彻底删除。</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q4">免费试用要不要先付钱？到期后数据怎么办？</span><svg class="faq-ico"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-i18n="faq.a4">完全免费、无需绑卡。5 天内可完整跑通获客全流程；升级后 AI 员工立即接手，试用期的数据无缝继续用。到期数据不删不锁，随时可导出带走。</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q5">以后功能更新、新平台要另外收费吗？</span><svg class="faq-ico"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-i18n="faq.a5">订阅期内所有功能更新、体验优化与新增平台全部免费获得，一次订阅、持续增值。</div>
+          </details>
+          </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ 最终 CTA ══════════════ -->
+    <section class="cta-final" id="cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2 data-i18n="cta.title">今天就让智能体员工上岗</h2>
+          <p data-i18n="cta.sub">5 天免费试用，无需绑卡——先把第一批客户收进名单，再决定下一步。</p>
+          <div class="cta-contacts">
+            <button type="button" class="contact-card" data-copy="898335507">
+              <span class="cc-ico qq">QQ</span>
+              <span class="cc-text"><small data-i18n="cta.qqLabel">联系客服（推荐）</small><b>898335507</b></span>
+              <span class="cc-copy"><svg><use href="#i-copy"/></svg><span data-i18n="cta.copy">复制</span></span>
+            </button>
+            <button type="button" class="contact-card" data-copy="catchfish.dev@foxmail.com">
+              <span class="cc-ico mail"><svg><use href="#i-mail"/></svg></span>
+              <span class="cc-text"><small data-i18n="cta.mailLabel">商务合作 / 咨询</small><b>catchfish.dev@foxmail.com</b></span>
+              <span class="cc-copy"><svg><use href="#i-copy"/></svg><span data-i18n="cta.copy">复制</span></span>
+            </button>
+          </div>
+          <p class="cta-note" data-i18n="cta.note">加好友备注「SocialKitty 试用」，客服工作时间快速响应</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ 页脚 ══════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark">
+              <img src="./assets/img/brand-logo.svg" alt="" aria-hidden="true" decoding="async" />
+            </span>
+            <span class="brand-name">SocialKitty</span>
+          </a>
+          <p data-i18n="foot.tagline">一站式智能体获客平台：把获客交给智能体员工，把成交留给自己。</p>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="foot.col1">产品</h5>
+          <a href="#features" data-i18n="nav.features">功能亮点</a>
+          <a href="#platforms" data-i18n="nav.platforms">支持平台</a>
+          <a href="#pricing" data-i18n="nav.pricing">定价</a>
+          <a href="./facts">官方事实档案</a>
+          <a href="./industries">适用行业</a>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="foot.col2">支持</h5>
+          <a href="#faq" data-i18n="nav.faq">常见问题</a>
+          <a href="#cta" data-i18n="foot.contact">联系客服</a>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="foot.col3">法律</h5>
+          <a href="./terms" data-i18n="foot.terms">用户协议</a>
+          <a href="./privacy" data-i18n="foot.privacy">隐私政策</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="foot.disclaimer">本产品为效率工具，请遵守各平台用户协议及所在地法律法规合理使用。</p>
+        <p>© <span id="year">2026</span> SocialKitty · <span data-i18n="foot.rights">保留所有权利</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 法律文档已迁移到独立页：./privacy / ./terms（Cloudflare Pages 的 .html 会 307 到无扩展名路径，故统一用无扩展名 URL） -->
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="./assets/js/i18n.js" defer></script>
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

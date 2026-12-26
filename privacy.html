@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>隐私政策 · Privacy Policy · SocialKitty</title>
+    <meta
+      name="description"
+      content="SocialKitty 隐私政策：业务数据本地加密存储，云端仅保留授权、配额与合规存证所需的最小元数据；同时说明邮箱连接时的 AI 转发范围与 Google API Services User Data Policy（Limited Use）声明。"
+    />
+    <link rel="canonical" href="https://socialkitty.xvec.top/privacy" />
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <header class="legal-header">
+      <div class="container legal-header-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark"
+            ><img src="./assets/img/brand-logo.svg" alt="" aria-hidden="true" decoding="async"
+          /></span>
+          <span class="brand-name">SocialKitty</span>
+        </a>
+        <nav class="legal-nav" aria-label="Legal">
+          <a href="./">返回首页</a>
+          <a href="./privacy">隐私政策</a>
+          <a href="./terms">用户协议</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="legal-page">
+      <div class="container">
+        <article class="legal-doc" id="legal-privacy">
+          <div class="legal-lang" role="group" aria-label="Language / 语言">
+            <button type="button" class="lang-btn active" data-lang="zh">中文</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+          </div>
+          <h1 class="legal-zh">隐私政策</h1>
+          <h1 class="legal-en">Privacy Policy</h1>
+          <p class="legal-meta legal-zh">
+            运营者：SocialKitty 团队 · 生效日期：2026 年 11 月 24 日 · 联系邮箱：<a
+              href="mailto:catchfish.dev@foxmail.com"
+              >catchfish.dev@foxmail.com</a
+            >
+          </p>
+          <p class="legal-meta legal-en">
+            Operator: the SocialKitty team · Effective date: November 24, 2026 · Contact:
+            <a href="mailto:catchfish.dev@foxmail.com">catchfish.dev@foxmail.com</a>
+          </p>
+          <div class="legal-zh">
+            <p>
+              <b>一、总则</b>　SocialKitty（下称「本软件」）是一款社交营销效率工具。本政策由
+              SocialKitty
+              团队（下称「我们」）提供，说明本软件处理哪些数据、存在哪里、以及您如何清除它们。核心原则：业务数据全部留在您本机，云端只保留维持授权、配额与存证所必需的最小元数据。
+            </p>
+            <p>
+              <b>二、本地存储的数据</b
+              >　您在使用过程中产生的业务数据——账号资料、登录状态、您获取的公开信息与线索、沟通记录、任务与执行明细、操作日志——均存储在您本机的加密数据库中。加密密钥在您激活时由云端下发，并以非对称封装形式托管于本机密钥存储中，云端不持有可直接解密您业务数据的密钥。
+            </p>
+            <p>
+              <b>三、云端留存的数据</b>　云端仅留存以下必要的元数据：(1)
+              账号与授权——邮箱、口令哈希、授权凭证及其绑定设备标识；(2) 配额与计量——AI
+              用量计数与周期、在线校验时间戳；(3)
+              合规存证——您在确认协议时提交的协议全文哈希、确认时间、设备标识与不可抵赖签名。云端不存储您的线索、沟通记录等业务数据；AI
+              调用所需的当次提示词与上下文按第四条、第六条经云端转发，不留存用于其他目的。
+            </p>
+            <p>
+              <b>四、上行字段清单</b
+              >　客户端在联网时向云端发送的字段限于：登录与注册所需的邮箱与口令；设备标识摘要（由本机设备信息经不可逆计算得出，<b>原始值永不上行</b>）；授权凭证与在线校验信息；AI
+              调用的提示词与上下文（见第六条）；合规确认所需的协议哈希、确认时间与签名。
+            </p>
+            <p>
+              <b>五、本地数据的清除路径</b>　(1) 设置 → 本地安全
+              →「一键清除本地数据」：删除当前账号的加密数据库、备份与本机持有的解密密钥，云端授权保留，重新激活后可用；该动作仅影响当前账号，同机其他账号的数据目录不受影响。(2)
+              顶栏「移除账号」：删除本机对该账号的凭据与解密密钥，数据目录保留但不再可解密读取。(3)
+              您也可以直接删除安装目录下的用户数据文件夹，效果等同于一键清除。上述动作一经执行不可撤销。
+            </p>
+            <p>
+              <b>六、AI 调用的数据传输范围</b>　当您使用 AI
+              相关功能（智能体、内容生成、辅助创建）时，为实现推理，当次请求的提示词与必要上下文会经云端转发至模型服务商。因此请勿在对话中填入您不希望通过第三方模型处理的敏感信息。云端仅做转发与用量计量，不留存您的提示词内容用于其他目的。
+            </p>
+            <p>
+              <b>七、第三方共享</b
+              >　除前条所述的模型推理转发、以及法律法规要求的披露外，本软件不向任何第三方出售、出租或共享您的数据。
+            </p>
+            <p>
+              <b>八、数据安全</b
+              >　本软件采用设备绑定、本地加密存储、传输层加密与在线校验等措施保护您的数据。但请理解，没有任何技术手段能提供绝对安全保证，请妥善保管您的账号口令与设备。
+            </p>
+            <p>
+              <b>九、政策更新</b
+              >　本政策如有更新，将在客户端内以新版本呈现。涉及数据处理范围实质变化的，将另行提示。
+            </p>
+            <p>
+              <b>十、联系我们</b>　如对本政策或您的数据有任何疑问，可通过 catchfish.dev@foxmail.com
+              与我们联系。
+            </p>
+            <p>
+              <b>十一、邮箱与第三方账号数据（Gmail / Microsoft）</b>　当您通过 Google 或 Microsoft
+              授权连接邮箱时，本软件会访问您的邮箱地址、邮件头、正文、附件、标签/文件夹、会话与已读状态，以及您撰写或确认发送的邮件。Google
+              权限 gmail.modify
+              用于读取邮件与元数据、添加或移除标签、标记已读/未读及修改邮件状态；gmail.send
+              用于发送您撰写或确认发送的邮件。Microsoft Graph 权限
+              Mail.ReadWrite、Mail.Send、User.Read 与 offline_access
+              用于读取/修改邮件、发送邮件、读取邮箱地址与显示名、获取刷新令牌。上述数据仅用于向您提供邮箱同步、展示、搜索、AI
+              分诊/草稿、发送/回复、CRM
+              与群发功能；不用于任何形式的广告（含定向、个性化、再营销或基于兴趣的广告），不向数据经纪商或信息转售商出售或出租，不用于信用评估或借贷，不用于训练通用或非个性化
+              AI/ML 模型，不用于创建供出售或分发的数据库，也不用于生成或传播 AI NCII（AI
+              生成的未经当事人同意的私密图像）或任何色情/私密图像。Google Workspace APIs are not
+              used to develop, improve, or train non-personalized AI and/or ML models.
+            </p>
+            <p>
+              <b>十二、邮箱数据的存储与共享</b>　邮件内容与 OAuth
+              令牌存储在本机加密数据库/凭据库；云端不存储邮件内容。当您使用 AI
+              功能时，当次请求所需的邮件内容会经云端转发至模型服务商（当前为
+              DeepSeek）用于推理；云端仅转发与计量，不记录邮件正文，不留存用于其他目的。除模型推理、法律要求或您明确同意外，本软件不向第三方出售、出租或共享您的邮箱数据。
+            </p>
+            <p>
+              <b>十三、人工访问、保留与撤销</b
+              >　除您明确同意、安全排查或法律要求外，我们不会人工读取您的邮件。本地邮箱数据保留至您删除邮箱账号/邮件或执行「一键清除本地数据」；断开邮箱后停止同步。您可在
+              Google 账号权限页（https://myaccount.google.com/permissions）或 Microsoft
+              账户权限页（https://account.live.com/consent/Manage）撤销授权；撤销后本软件将无法继续访问该邮箱，您也可通过第十条联系方式要求删除云端留存的相关元数据。云端留存的账号元数据在账号存续期间保留；您注销账号或按第十条请求删除后，我们会在核实身份后的合理期限内删除或匿名化。
+            </p>
+            <p>
+              <b>十四、Google API Services User Data Policy（Limited Use）</b>　本软件对从 Google
+              API 获得的信息的使用与传输，遵守 Google API Services User Data Policy，包括 Limited
+              Use 要求（https://developers.google.com/terms/api-services-user-data-policy）。The use
+              of information received from Google APIs will adhere to the Google API Services User
+              Data Policy, including the Limited Use requirements.
+            </p>
+            <p><b>十五、生效日期</b>　本政策自 2026 年 11 月 24 日起生效。</p>
+          </div>
+          <div class="legal-en">
+            <p>
+              <b>1. General:</b> SocialKitty (the "Software") is a social-marketing productivity
+              tool. This policy is provided by the SocialKitty team ("we", "us"). It explains what
+              data the Software processes, where it is stored, and how you can erase it. The core
+              principle: all business data stays on your machine; the cloud keeps only the minimal
+              metadata required to maintain licensing, quota and evidence.
+            </p>
+            <p>
+              <b>2. Data Stored Locally:</b> All business data you generate while using the Software
+              — account profiles, sign-in state, public information and leads you obtain,
+              communication records, tasks and execution details, and operation logs — is stored in
+              an encrypted database on your machine. The encryption key is issued by the cloud when
+              you activate and is held on your machine in an asymmetric wrapping form; the cloud
+              does not hold any key that can directly decrypt your business data.
+            </p>
+            <p>
+              <b>3. Data Retained in the Cloud:</b> The cloud retains only the following necessary
+              metadata: (1) account and licensing — email address, password hash, authorization
+              credential and its bound device identifier; (2) quota and metering — AI usage counts
+              and periods, online-verification timestamps; (3) compliance evidence — the agreement
+              full-text hash, confirmation time, device identifier and non-repudiable signature you
+              submitted when confirming the agreement. The cloud does not store your leads,
+              communication records or other business data; the prompt and context needed for an AI
+              call are forwarded through the cloud under Articles 4 and 6 and are not retained for
+              other purposes.
+            </p>
+            <p>
+              <b>4. List of Outbound Fields:</b> When the client connects to the network, the fields
+              it sends to the cloud are limited to: the email address and password required for
+              sign-in and registration; a device-identifier digest (derived from local device
+              information by an irreversible computation —
+              <b>the raw values never leave your machine</b>); the authorization credential and
+              online-verification information; the prompts and context of AI calls (see Article 6);
+              and the agreement hash, confirmation time and signature required for compliance
+              confirmation.
+            </p>
+            <p>
+              <b>5. How to Erase Local Data:</b> (1) Settings → Local Security → "Erase local data":
+              deletes the current account's encrypted database, backups and the decryption key held
+              on this machine. The cloud license is retained and can be used again after
+              re-activation; this action affects only the current account, and other accounts on the
+              same machine are unaffected. (2) "Remove account" in the top bar: deletes this
+              machine's credentials and decryption key for that account; the data directory is kept
+              but can no longer be decrypted or read. (3) You may also delete the user-data folder
+              under the installation directory directly, which has the same effect as erasing local
+              data. None of these actions can be undone.
+            </p>
+            <p>
+              <b>6. Data Transmitted for AI Calls:</b> When you use AI features (agents, content
+              generation, assisted creation), the prompt and necessary context of that request are
+              forwarded through the cloud to the model provider in order to perform inference.
+              Please do not enter sensitive information that you do not want processed by a
+              third-party model. The cloud only forwards and meters usage; it does not retain your
+              prompt content for any other purpose.
+            </p>
+            <p>
+              <b>7. Third-Party Sharing:</b> Apart from the model-inference forwarding described
+              above and disclosure required by laws and regulations, the Software does not sell,
+              rent or share your data with any third party.
+            </p>
+            <p>
+              <b>8. Data Security:</b> The Software protects your data with measures such as device
+              binding, local encrypted storage, transport-layer encryption and online verification.
+              Please understand, however, that no technical measure can provide an absolute
+              guarantee of security — keep your account password and device safe.
+            </p>
+            <p>
+              <b>9. Policy Updates:</b> If this policy is updated, the new version will be presented
+              inside the client. If the scope of data processing changes materially, you will be
+              notified separately.
+            </p>
+            <p>
+              <b>10. Contact Us:</b> If you have any questions about this policy or your data,
+              contact us at catchfish.dev@foxmail.com.
+            </p>
+            <p>
+              <b>11. Email and Third-Party Account Data (Gmail / Microsoft):</b> When you connect a
+              mailbox through Google or Microsoft authorization, the Software accesses your email
+              address, message headers, bodies, attachments, labels/folders, thread and read state,
+              and the messages you compose or confirm for sending. The Google gmail.modify scope is
+              used to read messages and metadata, add or remove labels, mark messages read/unread,
+              and modify message state; the gmail.send scope is used to send messages you compose or
+              confirm. Microsoft Graph scopes Mail.ReadWrite, Mail.Send, User.Read, and
+              offline_access are used to read or modify messages, send mail, read your email address
+              and display name, and obtain refresh tokens. This data is used only to provide you
+              with mailbox sync, display, search, AI triage/drafting, sending/replying, CRM, and
+              campaign features; it is not used for any form of advertising (including targeted,
+              personalized, retargeted, or interest-based advertising), is not sold or rented to
+              data brokers or information resellers, is not used to determine credit-worthiness or
+              for lending, is not used to train generalized or non-personalized AI/ML models, is not
+              used to create databases for sale or distribution, and is not used to generate or
+              distribute AI NCII (AI-generated non-consensual intimate imagery) or any pornographic
+              or intimate imagery. Google Workspace APIs are not used to develop, improve, or train
+              non-personalized AI and/or ML models.
+            </p>
+            <p>
+              <b>12. Storage and Sharing of Email Data:</b> Email content and OAuth tokens are
+              stored in the encrypted local database/credential store on your machine; the cloud
+              does not store email content. When you use AI features, the email content needed for
+              that request is forwarded through the cloud to the model provider (currently DeepSeek)
+              for inference; the cloud only forwards and meters usage, does not log email bodies,
+              and does not retain them for other purposes. Except for model inference, legal
+              requirements, or your explicit consent, the Software does not sell, rent, or share
+              your email data with third parties.
+            </p>
+            <p>
+              <b>13. Human Access, Retention and Revocation:</b> Except with your explicit consent,
+              for security investigation, or as required by law, we do not read your email manually.
+              Local email data is retained until you delete the mailbox account/messages or use
+              "Erase local data"; sync stops after you disconnect the mailbox. You may revoke
+              authorization at the Google Account permissions page
+              (https://myaccount.google.com/permissions) or the Microsoft account permissions page
+              (https://account.live.com/consent/Manage); after revocation the Software can no longer
+              access the mailbox, and you may contact us under Article 10 to request deletion of
+              related cloud metadata. Account metadata retained in the cloud is kept for the
+              lifetime of the account; after you close the account or request deletion under Article
+              10, we will delete or anonymize it within a reasonable period after verifying your
+              identity.
+            </p>
+            <p>
+              <b>14. Google API Services User Data Policy (Limited Use):</b> The use of information
+              received from Google APIs will adhere to the Google API Services User Data Policy,
+              including the Limited Use requirements
+              (https://developers.google.com/terms/api-services-user-data-policy).
+            </p>
+            <p><b>15. Effective Date:</b> This policy is effective as of November 24, 2026.</p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="legal-footer">
+      <div class="container legal-footer-inner">
+        <p>© 2026 SocialKitty · 保留所有权利</p>
+        <nav aria-label="Footer">
+          <a href="./">首页</a>
+          <a href="./privacy">隐私政策</a>
+          <a href="./terms">用户协议</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      ;(function () {
+        var KEY = 'sa-lang'
+        function apply(lang) {
+          var en = lang === 'en'
+          document.documentElement.lang = en ? 'en' : 'zh-CN'
+          var btns = document.querySelectorAll('.lang-btn')
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle(
+              'active',
+              btns[i].getAttribute('data-lang') === (en ? 'en' : 'zh')
+            )
+          }
+        }
+        var btns = document.querySelectorAll('.lang-btn')
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener('click', function () {
+            var lang = this.getAttribute('data-lang')
+            try {
+              localStorage.setItem(KEY, lang)
+            } catch (e) {}
+            apply(lang)
+          })
+        }
+        var saved = null
+        try {
+          saved = localStorage.getItem(KEY)
+        } catch (e) {}
+        apply(saved === 'en' ? 'en' : 'zh')
+      })()
+    </script>
+  </body>
+</html>
